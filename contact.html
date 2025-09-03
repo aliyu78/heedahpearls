@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heedah Pearls - Contact</title>
+    <!-- Load Tailwind CSS from CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Link to custom styles -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="image/favicon.png">
+<link rel="apple-touch-icon" href="image/favicon.png">
+</head>
+<body class="antialiased">
+
+    <!-- Sticky Navigation Menu -->
+    <nav class="fixed top-0 left-0 w-full bg-white bg-opacity-95 backdrop-blur-sm shadow-lg z-50">
+        <ul class="flex justify-around items-center py-4 text-sm font-medium text-gray-700">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="products.html" class="nav-link">Products</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+            <li><a href="contact.html" class="nav-link active">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main class="pt-16">
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-12 p-6 bg-gray-100">
+            <h2 class="text-3xl font-bold text-center text-[#bfa05b] mb-8">Contact Us</h2>
+            <div class="space-y-6 text-gray-700">
+                <p>Thank you for your interest in Heedah Pearls. Whether you have questions about our collections, custom jewelry requests, or collaborations, we are here to assist you with professionalism and care.</p>
+                
+                <ul class="space-y-4 mb-8">
+                    <li>
+                        <strong>Instagram:</strong>
+                        <a href="https://www.instagram.com/heedahs_pearls" target="_blank" class="text-[#bfa05b] hover:underline">@heedahs_pearls</a>
+                    </li>
+                    <li>
+                        <strong>Snapchat:</strong>
+                        <a href="https://www.snapchat.com/add/mrs.xoxoheedah" target="_blank" class="text-[#bfa05b] hover:underline">@mrs.xoxoheedah</a>
+                    </li>
+                    <li>
+                        <strong>Email:</strong>
+                        <a href="mailto:info@heedahpearls.com" class="text-[#bfa05b] hover:underline">info@heedahpearls.com</a>
+                    </li>
+                    <li>
+                        <strong>Phone & WhatsApp:</strong>
+                        <a href="tel:+2348028776803" class="text-[#bfa05b] hover:underline">+234 802 877 6803</a>
+                    </li>
+                </ul>
+
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4 text-center">Send us a Message</h3>
+                <p class="text-center text-sm text-gray-500 mb-4">Fill out the form below to send us a direct message on WhatsApp!</p>
+                <form id="contact-form" class="bg-white p-6 rounded-2xl shadow-lg max-w-lg mx-auto">
+                    <div class="mb-4">
+                        <label for="name" class="block text-gray-700 font-semibold mb-2">Name</label>
+                        <input type="text" id="name" name="name" class="w-full px-4 py-2 border rounded-full focus:outline-none focus:ring-2 focus:ring-[#bfa05b]" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="email" class="block text-gray-700 font-semibold mb-2">Email</label>
+                        <input type="email" id="email" name="email" class="w-full px-4 py-2 border rounded-full focus:outline-none focus:ring-2 focus:ring-[#bfa05b]" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="message" class="block text-gray-700 font-semibold mb-2">Message</label>
+                        <textarea id="message" name="message" rows="4" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#bfa05b]" required></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="bg-[#bfa05b] text-white py-3 px-8 rounded-full text-lg font-semibold hover:bg-opacity-80 transition-colors">Send Message</button>
+                    </div>
+                </form>
+
+            </div>
+        </section>
+
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-200 text-gray-500 text-center p-4 text-sm">
+        <p>&copy; 2025 Heedah Pearls. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('contact-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            // Construct the WhatsApp message URL
+            const phoneNumber = '2348028776803';
+            const whatsappMessage = encodeURIComponent(`Hello Heedah Pearls,\n\nI have a question from the website.\n\nName: ${name}\nEmail: ${email}\n\nMessage: ${message}`);
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${whatsappMessage}`;
+            
+            // Open the link in a new tab/window
+            window.open(whatsappUrl, '_blank');
+        });
+    </script>
+</body>
+</html>
